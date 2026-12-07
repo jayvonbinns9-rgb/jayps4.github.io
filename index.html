@@ -1,59 +1,128 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JayPS4 14.04</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JayPS4 - Crimson Edition</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
-  margin: 0;
-  padding: 25px;
-  background: #080d19;
-  color: white;
-  font-family: Arial, sans-serif;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(5,0,5,.72), rgba(5,0,5,.88)),
+        url("background.png") center center / cover fixed;
 }
 
 header {
-  text-align: center;
-  padding: 25px 10px;
-  border-bottom: 2px solid #168cff;
+    padding: 24px;
+    text-align: center;
+    background: rgba(0,0,0,.8);
+    border-bottom: 2px solid #ed003b;
 }
 
-h1 {
-  color: #168cff;
-  font-size: 34px;
+header h1 {
+    margin: 0;
+    color: #ff1744;
+    font-size: 32px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px red;
 }
 
-.card {
-  background: #151f33;
-  border: 1px solid #263b5c;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 18px 0;
+header p {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 4px;
 }
 
-h2 { color: #52aaff; }
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 15px;
+}
 
-.status { color: #58e69b; }
+.status {
+    padding: 15px;
+    background: rgba(0,0,0,.8);
+    border: 1px solid #a90035;
+    border-radius: 8px;
+    color: #ff4568;
+    margin-bottom: 20px;
+}
 
-button {
-  background: #087ee8;
-  color: white;
-  border: 0;
-  padding: 13px 22px;
-  border-radius: 8px;
-  font-size: 16px;
+.menu {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.menu button {
+    padding: 18px 8px;
+    background: rgba(12,0,8,.9);
+    border: 1px solid #a90035;
+    border-radius: 7px;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: #a90035;
+    box-shadow: 0 0 15px #ff1744;
+}
+
+.panel {
+    display: none;
+    padding: 22px;
+    min-height: 230px;
+    background: rgba(0,0,0,.85);
+    border: 1px solid #a90035;
+    border-radius: 8px;
+}
+
+.panel.active {
+    display: block;
+}
+
+.panel h2 {
+    color: #ff1744;
+    border-bottom: 1px solid #a90035;
+    padding-bottom: 12px;
+}
+
+.info {
+    background: rgba(100,0,25,.2);
+    border-left: 3px solid #ff1744;
+    padding: 13px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.info span {
+    color: #ff5577;
 }
 
 footer {
-  text-align: center;
-  color: #899bb5;
-  margin-top: 30px;
+    text-align: center;
+    padding: 30px;
+    color: #999;
+    font-size: 12px;
+}
+
+@media(max-width:550px) {
+    .menu {
+        grid-template-columns: repeat(2,1fr);
+    }
 }
 </style>
 </head>
@@ -61,65 +130,122 @@ footer {
 <body>
 
 <header>
-<h1>JAYPS4</h1>
-<p>WEBKIT RESEARCH DASHBOARD</p>
-<p>Firmware: 14.04</p>
+    <h1>JAYPS4</h1>
+    <p>CRIMSON EDITION</p>
 </header>
 
-<div class="card">
-<h2>Browser Detection</h2>
-<p id="browser" class="status">Checking browser...</p>
-</div>
+<div class="container">
 
-<div class="card">
-<h2>WebKit Information</h2>
-<p id="webkit">Checking browser engine...</p>
-</div>
+    <div class="status">
+        ● DASHBOARD ONLINE
+        <span style="float:right">V3.0</span>
+    </div>
 
-<div class="card">
-<h2>Firmware</h2>
-<p>Target firmware: 14.04</p>
-<p>Detection: Manual target selection</p>
-</div>
+    <div class="menu">
+        <button class="active" onclick="showTab('home',this)">HOME</button>
+        <button onclick="showTab('system',this)">SYSTEM INFO</button>
+        <button onclick="showTab('webkit',this)">WEBKIT</button>
+        <button onclick="showTab('firmware',this)">FIRMWARE</button>
+        <button onclick="showTab('diagnostics',this)">DIAGNOSTICS</button>
+        <button onclick="showTab('about',this)">ABOUT</button>
+    </div>
 
-<div class="card">
-<h2>Browser Tests</h2>
-<p id="javascript">JavaScript: Checking...</p>
-<p id="storage">Local storage: Checking...</p>
-<button onclick="runTests()">Run Tests</button>
+    <section id="home" class="panel active">
+        <h2>Welcome to JayPS4</h2>
+        <p>Your personal PlayStation browser dashboard.</p>
+        <div class="info">Dashboard: <span>ONLINE</span></div>
+        <div class="info">Theme: <span>CRIMSON</span></div>
+        <div class="info">Version: <span>3.0</span></div>
+    </section>
+
+    <section id="system" class="panel">
+        <h2>System Information</h2>
+        <div class="info">Browser: <span id="browser">Checking...</span></div>
+        <div class="info">Platform: <span id="platform">Checking...</span></div>
+        <div class="info">Language: <span id="language">Checking...</span></div>
+        <div class="info">Screen: <span id="screen">Checking...</span></div>
+    </section>
+
+    <section id="webkit" class="panel">
+        <h2>WebKit Information</h2>
+        <div class="info">User Agent: <span id="ua">Checking...</span></div>
+        <div class="info">Engine: <span id="engine">Checking...</span></div>
+        <div class="info">JavaScript: <span>Enabled</span></div>
+    </section>
+
+    <section id="firmware" class="panel">
+        <h2>Firmware Information</h2>
+        <div class="info">Selected Firmware: <span>14.04</span></div>
+        <div class="info">Verification: <span>Manual selection</span></div>
+        <p>Firmware is not independently verified by this webpage.</p>
+    </section>
+
+    <section id="diagnostics" class="panel">
+        <h2>Browser Diagnostics</h2>
+        <div class="info">Internet: <span id="internet">Checking...</span></div>
+        <div class="info">Cookies: <span id="cookies">Checking...</span></div>
+        <div class="info">Local Storage: <span id="storage">Checking...</span></div>
+    </section>
+
+    <section id="about" class="panel">
+        <h2>About JayPS4</h2>
+        <p>JayPS4 is a personal PS4 browser research dashboard.</p>
+        <div class="info">Creator: <span>JayPS4</span></div>
+        <div class="info">Version: <span>3.0</span></div>
+        <p>GoldHEN-inspired visual design. This dashboard does not install homebrew or modify console firmware.</p>
+    </section>
+
 </div>
 
 <footer>
-<p>JayPS4 14.04 | Research Project</p>
-<p>Browser testing only — no jailbreak included.</p>
+    JAYPS4 © 2026 — CRIMSON EDITION
 </footer>
 
 <script>
-const ua = navigator.userAgent;
+function showTab(id, button) {
+    var panels = document.querySelectorAll(".panel");
+    var buttons = document.querySelectorAll(".menu button");
 
-document.getElementById("browser").textContent =
-/PlayStation 4/i.test(ua)
-? "PS4 Browser Detected"
-: "PS4 Browser Not Detected";
+    panels.forEach(function(panel) {
+        panel.classList.remove("active");
+    });
 
-document.getElementById("webkit").textContent =
-"User Agent: " + ua;
+    buttons.forEach(function(btn) {
+        btn.classList.remove("active");
+    });
 
-function runTests() {
-  document.getElementById("javascript").textContent =
-  "JavaScript: Working";
-
-  try {
-    localStorage.setItem("jayps4", "test");
-    document.getElementById("storage").textContent =
-    "Local storage: Available";
-  } catch (e) {
-    document.getElementById("storage").textContent =
-    "Local storage: Unavailable";
-  }
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
 }
 
-runTests();
+var ua = navigator.userAgent;
+
+document.getElementById("browser").textContent =
+    ua.indexOf("PlayStation 4") !== -1 ? "PS4 Browser" : "Other Browser";
+
+document.getElementById("platform").textContent = navigator.platform;
+document.getElementById("language").textContent = navigator.language;
+document.getElementById("screen").textContent =
+    screen.width + " x " + screen.height;
+
+document.getElementById("ua").textContent = ua;
+
+document.getElementById("engine").textContent =
+    ua.indexOf("AppleWebKit") !== -1 ? "WebKit detected" : "Not identified";
+
+document.getElementById("internet").textContent =
+    navigator.onLine ? "Online" : "Offline";
+
+document.getElementById("cookies").textContent =
+    navigator.cookieEnabled ? "Enabled" : "Disabled";
+
+try {
+    localStorage.setItem("jayps4test", "working");
+    document.getElementById("storage").textContent = "Available";
+    localStorage.removeItem("jayps4test");
+} catch(error) {
+    document.getElementById("storage").textContent = "Unavailable";
+}
 </script>
 
 </body>
