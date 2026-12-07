@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JayPS4 14.04</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 25px;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  border-bottom: 2px solid #168cff;
+}
+
+h1 {
+  color: #168cff;
+  font-size: 34px;
+}
+
+.card {
+  background: #151f33;
+  border: 1px solid #263b5c;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+h2 { color: #52aaff; }
+
+.status { color: #58e69b; }
+
+button {
+  background: #087ee8;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+footer {
+  text-align: center;
+  color: #899bb5;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>JAYPS4</h1>
+<p>WEBKIT RESEARCH DASHBOARD</p>
+<p>Firmware: 14.04</p>
+</header>
+
+<div class="card">
+<h2>Browser Detection</h2>
+<p id="browser" class="status">Checking browser...</p>
+</div>
+
+<div class="card">
+<h2>WebKit Information</h2>
+<p id="webkit">Checking browser engine...</p>
+</div>
+
+<div class="card">
+<h2>Firmware</h2>
+<p>Target firmware: 14.04</p>
+<p>Detection: Manual target selection</p>
+</div>
+
+<div class="card">
+<h2>Browser Tests</h2>
+<p id="javascript">JavaScript: Checking...</p>
+<p id="storage">Local storage: Checking...</p>
+<button onclick="runTests()">Run Tests</button>
+</div>
+
+<footer>
+<p>JayPS4 14.04 | Research Project</p>
+<p>Browser testing only — no jailbreak included.</p>
+</footer>
+
+<script>
+const ua = navigator.userAgent;
+
+document.getElementById("browser").textContent =
+/PlayStation 4/i.test(ua)
+? "PS4 Browser Detected"
+: "PS4 Browser Not Detected";
+
+document.getElementById("webkit").textContent =
+"User Agent: " + ua;
+
+function runTests() {
+  document.getElementById("javascript").textContent =
+  "JavaScript: Working";
+
+  try {
+    localStorage.setItem("jayps4", "test");
+    document.getElementById("storage").textContent =
+    "Local storage: Available";
+  } catch (e) {
+    document.getElementById("storage").textContent =
+    "Local storage: Unavailable";
+  }
+}
+
+runTests();
+</script>
+
+</body>
+</html>
